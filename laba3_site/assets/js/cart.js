@@ -6,9 +6,7 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
     
-    // ==========================================
     // 1. ЛОГИКА ДОБАВЛЕНИЯ В КОРЗИНУ (AJAX)
-    // ==========================================
     const addToCartForms = document.querySelectorAll('.ajax-add-to-cart');
 
     addToCartForms.forEach(form => {
@@ -55,9 +53,7 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 
 
-    // ==========================================
     // 2. ЛОГИКА КНОПОК + и - НА СТРАНИЦЕ ТОВАРА
-    // ==========================================
     const mainQtyInput = document.getElementById('main-qty-input');
     const hiddenQtyInput = document.getElementById('product-qty-input');
     const btnDecrease = document.getElementById('btn-decrease');
@@ -108,9 +104,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 
-    // ==========================================
     // 3. КРАСИВОЕ ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ
-    // ==========================================
     function showNotification(message, isError = false) {
         // Удаляем старое уведомление, если оно есть (чтобы не дублировались)
         const oldToast = document.getElementById('cart-toast');
@@ -140,9 +134,7 @@ document.addEventListener("DOMContentLoaded", function() {
         }, 3000);
     }
 
-    // ==========================================
     // 4. ЛОГИКА WISHLIST (AJAX toggle + remove)
-    // ==========================================
     const wishlistToggles = document.querySelectorAll('.js-wishlist-toggle');
 
     wishlistToggles.forEach(btn => {
@@ -226,9 +218,7 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
 
-    // ==========================================
     // 5. КНОПКА «НАВЕРХ» (#scrollup)
-    // ==========================================
     const scrollBtn = document.getElementById('scrollup');
 
     if (scrollBtn) {

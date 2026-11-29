@@ -1,8 +1,5 @@
 document.addEventListener("DOMContentLoaded", function() {
     
-    // ==========================================
-    // 1. ЛОГИКА ПЛАВНОЙ ПАГИНАЦИИ
-    // ==========================================
     const paginationLinks = document.querySelectorAll('.pagination .link');
     paginationLinks.forEach(link => {
         link.addEventListener('click', function(e) {
@@ -15,9 +12,7 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 
 
-    // ==========================================
     // 2. ЛОГИКА ФИЛЬТРА ЦЕН (ДВОЙНОЙ ПОЛЗУНОК)
-    // ==========================================
     const minRange = document.getElementById('min-price-range');
     const maxRange = document.getElementById('max-price-range');
     
@@ -74,9 +69,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 
-    // ==========================================
     // 3. АВТОМАТИЧЕСКОЕ ПРИМЕНЕНИЕ ФИЛЬТРА (ЧЕКБОКСЫ)
-    // ==========================================
     const filterForm = document.getElementById('filter-form');
     
     if (filterForm) {

@@ -1,8 +1,6 @@
 document.addEventListener("DOMContentLoaded", function() {
     
-    // ==========================================
     // 1. ЗАПОЛНЕНИЕ ФОРМЫ ИЗ ПРОФИЛЯ
-    // ==========================================
     const fillBtn = document.getElementById('fill-profile-btn');
     
     if (fillBtn) {
@@ -40,9 +38,7 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    // ==========================================
     // 2. ПРОВЕРКА ФОРМЫ ПЕРЕД ОФОРМЛЕНИЕМ ЗАКАЗА
-    // ==========================================
     // Находим кнопку "Оформить заказ" (она находится внутри формы отправки)
     const checkoutSubmitBtn = document.querySelector('form[action*="checkout_success"] button');
     const checkoutForm = document.getElementById('checkout-form');

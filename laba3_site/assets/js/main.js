@@ -134,9 +134,7 @@
     $('.filter-drawer').toggleClass('active');
   });
 
-  /* --------------------------------------------------------
-    scrollUp active
-  -------------------------------------------------------- */
+  /*scrollUp active*/
   var scrollUpBtn = $('#scrollup');
 
   $(window).scroll(function() {
@@ -152,9 +150,7 @@
     $('html, body').animate({scrollTop:0}, 300);
   });
 
-  /* --------------------------------------------------------
-    newsletter popup
-  -------------------------------------------------------- */
+  /* newsletter popup*/
   $ (window).ready (function () {
     setTimeout (function () {
       $ ('#modal-subscribe').modal ("show")
