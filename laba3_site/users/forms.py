@@ -47,7 +47,6 @@ class UserProfileForm(forms.ModelForm):
 
     class Meta:
         model = Profile
-        # Добавляем новые поля в список
         fields = [
             'avatar', 'last_name', 'first_name', 'middle_name', 
             'phone', 'region', 'city', 'postal_code', 'address', 'bio'

@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     document.querySelectorAll('.qty-btn').forEach(btn => {
         btn.addEventListener('click', function(e) {
-            e.stopImmediatePropagation(); // Останавливаем другие скрипты
+            e.stopImmediatePropagation(); 
         });
     });
     
