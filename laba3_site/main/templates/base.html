@@ -85,12 +85,9 @@
                                 </svg>
                             </button>
                             <div class="search-input mr-4 w-100 position-relative">
-                                <!-- Добавляем id="live-search-input" -->
                                 <input type="text" name="q" id="live-search-input" placeholder="Поиск товаров..." autocomplete="off" value="{{ search_query|default:'' }}">
-                                
-                                <!-- Контейнер для выпадающего списка -->
+                            
                                 <div id="search-results-dropdown" style="display: none; position: absolute; top: 100%; left: 0; width: 100%; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 1000; border-radius: 0 0 8px 8px; max-height: 400px; overflow-y: auto;">
-                                    <!-- Сюда JS будет вставлять результаты -->
                                 </div>
                             </div>
                             <div class="search-close">

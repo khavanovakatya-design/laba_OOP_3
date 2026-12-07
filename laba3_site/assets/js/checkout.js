@@ -1,6 +1,5 @@
 document.addEventListener("DOMContentLoaded", function() {
     
-    // 1. ЗАПОЛНЕНИЕ ФОРМЫ ИЗ ПРОФИЛЯ
     const fillBtn = document.getElementById('fill-profile-btn');
     
     if (fillBtn) {
@@ -38,22 +37,16 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    // 2. ПРОВЕРКА ФОРМЫ ПЕРЕД ОФОРМЛЕНИЕМ ЗАКАЗА
-    // Находим кнопку "Оформить заказ" (она находится внутри формы отправки)
     const checkoutSubmitBtn = document.querySelector('form[action*="checkout_success"] button');
     const checkoutForm = document.getElementById('checkout-form');
 
     if (checkoutSubmitBtn && checkoutForm) {
         checkoutSubmitBtn.addEventListener('click', function(e) {
-            // Проверяем, все ли обязательные поля формы (с атрибутом required) заполнены
             if (!checkoutForm.checkValidity()) {
-                // Если есть пустые поля, показываем подсказку браузера
                 checkoutForm.reportValidity();
-                // Отменяем отправку формы
                 e.preventDefault(); 
                 return false;
             }
-            // Если всё ок, форма отправляется дальше
         });
     }
 });

@@ -35,7 +35,6 @@
                                     </span>
                                 </div>
                                 <ul class="sorting-lists list-unstyled m-0">
-                                    <!-- Ссылки сохраняют текущие фильтры (цена, категория) благодаря .urlencode -->
                                     <li><a href="?{{ request.GET.urlencode }}&sort=popular" class="text_14 {% if current_sort == 'popular' %}fw-bold{% endif %}">популярности</a></li>
                                     <li><a href="?{{ request.GET.urlencode }}&sort=name_asc" class="text_14 {% if current_sort == 'name_asc' %}fw-bold{% endif %}">алфавиту (А-Я)</a></li>
                                     <li><a href="?{{ request.GET.urlencode }}&sort=name_desc" class="text_14 {% if current_sort == 'name_desc' %}fw-bold{% endif %}">алфавиту (Я-А)</a></li>
@@ -43,8 +42,6 @@
                                     <li><a href="?{{ request.GET.urlencode }}&sort=price_desc" class="text_14 {% if current_sort == 'price_desc' %}fw-bold{% endif %}">цене (сначала дороже)</a></li>
                                 </ul>
                             </div>
-                            
-                            <!-- Мобильная кнопка фильтра (остается без изменений) -->
                             <div class="filter-drawer-trigger mobile-filter d-flex align-items-center d-lg-none">
                                 <span class="mobile-filter-icon me-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
@@ -63,15 +60,9 @@
                             <div class="col-lg-4 col-md-6 col-6" data-aos="fade-up" data-aos-duration="700">
                                 <div class="product-card">
                                     <div class="product-card-img">
-                                        <!-- Ссылка на страницу товара (пока ведет на /product, но можно передавать ID) -->
                                         <a class="hover-switch" href="{% url 'product_detail' product.id %}">
-                                            <!-- Выводим картинку из базы -->
                                             <img class="primary-img" src="{{ product.image.url }}" alt="product-img">
                                         </a>
-
-                                        <!-- Блок бейджа (можно добавить условие, например, если цена со скидкой) -->
-                                        
-                                        <!-- Плашки при наведении -->
                                         <div class="product-card-action product-card-action-2">
                                             <form action="{% url 'add_to_cart' product.id %}" method="post" class="w-100 ajax-add-to-cart">
                                                 {% csrf_token %}
@@ -95,11 +86,9 @@
                                         </button>
                                     </div>
                                     <div class="product-card-details text-center" >
-                                        <!-- Выводим название товара -->
                                         <h3 class="product-card-title" href="{% url 'product_detail' product.id %}">
                                             <a href="{% url 'product_detail' product.id %}">{{ product.title }}</a>
                                         </h3>
-                                        <!-- Выводим цену товара -->
                                         <div class="product-card-price">
                                             <span class="card-price-regular">{{ product.price|floatformat:0|intcomma }} ₽</span>
                                         </div>
@@ -114,7 +103,6 @@
                         <nav>
                             <ul class="pagination m-0 d-flex align-items-center">
                                 
-                                <!-- Кнопка "Назад" -->
                                 {% if page_obj.has_previous %}
                                     <li class="item">
                                         <a class="link" href="?page={{ page_obj.previous_page_number }}">
@@ -133,7 +121,6 @@
                                     </li>
                                 {% endif %}
 
-                                <!-- Цифры страниц -->
                                 {% for num in page_obj.paginator.page_range %}
                                     {% if page_obj.number == num %}
                                         <li class="item active"><a class="link" href="#">{{ num }}</a></li>
@@ -142,7 +129,6 @@
                                     {% endif %}
                                 {% endfor %}
 
-                                <!-- Кнопка "Вперед" -->
                                 {% if page_obj.has_next %}
                                     <li class="item">
                                         <a class="link" href="?page={{ page_obj.next_page_number }}">
@@ -165,9 +151,6 @@
                         </nav>
                     </div>
                 </div>
-                <!-- product area end -->
-
-                <!-- sidebar start -->
                 <div class="col-lg-3 col-md-12 col-12">
                     <div class="collection-filter filter-drawer">
                         <div class="filter-widget d-lg-none d-flex align-items-center justify-content-between">
@@ -207,7 +190,6 @@
                         <form method="get" action="" id="filter-form">
 
                             <input type="hidden" name="sort" value="{{ current_sort }}">
-                            <!-- Цена -->
                             <div class="filter-widget">
                                 <div class="filter-header faq-heading heading_18 d-flex align-items-center justify-content-between border-bottom"
                                     data-bs-toggle="collapse" data-bs-target="#filter-price">
@@ -241,7 +223,6 @@
                                 </div>
                             </div>
 
-                            <!-- Категории -->
                             <div class="filter-widget">
                                 <div class="filter-header faq-heading heading_18 d-flex align-items-center justify-content-between border-bottom"
                                     data-bs-toggle="collapse" data-bs-target="#filter-cat">
@@ -264,7 +245,6 @@
                                 </div>
                             </div>
 
-                            <!-- Металлы -->
                             <div class="filter-widget">
                                 <div class="filter-header faq-heading heading_18 d-flex align-items-center justify-content-between border-bottom"
                                     data-bs-toggle="collapse" data-bs-target="#filter-metal">
@@ -287,7 +267,6 @@
                                 </div>
                             </div>
 
-                            <!-- Цвета -->
                             <div class="filter-widget">
                                 <div class="filter-header faq-heading heading_18 d-flex align-items-center justify-content-between border-bottom"
                                     data-bs-toggle="collapse" data-bs-target="#filter-color">
@@ -310,7 +289,6 @@
                                 </div>
                             </div>
 
-                            <!-- Бренды -->
                             <div class="filter-widget">
                                 <div class="filter-header faq-heading heading_18 d-flex align-items-center justify-content-between border-bottom"
                                     data-bs-toggle="collapse" data-bs-target="#filter-vendor">
@@ -332,8 +310,6 @@
                                     </ul>
                                 </div>
                             </div>
-
-                            <!-- Размеры -->
                             <div class="filter-widget">
                                 <div class="filter-header faq-heading heading_18 d-flex align-items-center justify-content-between border-bottom"
                                     data-bs-toggle="collapse" data-bs-target="#filter-size">
@@ -363,7 +339,6 @@
                         </form>
                     </div>
                 </div>
-                <!-- sidebar end -->
             </div>
         </div>
     </div>

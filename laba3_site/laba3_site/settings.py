@@ -96,6 +96,7 @@ STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'assets'),
 ]
 
+
 MAILERS = {
     "default": {
         "BACKEND": "users.email_backend.EmailBackend",

@@ -1,12 +1,10 @@
 (function ($) {
   'use strict';
 
-  // aos
   AOS.init({
     duration: 1500,
   });
 
-  // drawer menu
   $('.open-submenu').on('click', function () {
     $(this).parent().siblings('.submenu-transform').addClass('active');
   });
@@ -15,18 +13,15 @@
     $(this).closest('.submenu-transform').removeClass('active');
   });
 
-  // header search
   $('.icon-search, .search-close').on('click', function () {
     $('.search-wrapper').toggleClass('search-appear');
   });
 
-  // quickview slider initiation
   $('#quickview-modal').on('shown.bs.modal', function (e) {
     $('.qv-large-slider').slick('setPosition');
     $('.qv-thumb-slider').slick('setPosition');
   });
 
-  // common slider
   $('.common-slider').each(function () {
     var $this = $(this);
     var verticalSlide = $(this).attr('data-vertical-slider');
@@ -61,7 +56,6 @@
     }
   });
 
-  // slideshow
   $('.activate-slider').each(function () {
     var $this = $(this);
     if ($this.children().length > 1) {
@@ -101,7 +95,6 @@
     }
   })
 
-  // increament-decreament button
   $(".qty-btn").on('click', function () {
     var qtyInput = $(this).parent().find('input');
 
@@ -111,16 +104,12 @@
       qtyInput.val(parseInt(qtyInput.val()) - 1);
     }
   });
-
-  // footer copyright current date
   $('.current-year').text(new Date().getFullYear());
 
-  // toggle footer menu
   $('.footer-heading').on('click', function () {
     $(this).siblings().slideToggle();
   });
 
-  // toggle & accordion 
   $('.accordion-btn').on('click', function () {
     $(this).siblings('.accordion-child').slideToggle();
     $(this).toggleClass('active');
@@ -129,12 +118,10 @@
     $(this).closest('.accordion-parent').find('.accordion-child').slideToggle();
   });
 
-  // filter drawer open
   $('.filter-drawer-trigger').on('click', function () {
     $('.filter-drawer').toggleClass('active');
   });
 
-  /*scrollUp active*/
   var scrollUpBtn = $('#scrollup');
 
   $(window).scroll(function() {
@@ -150,7 +137,6 @@
     $('html, body').animate({scrollTop:0}, 300);
   });
 
-  /* newsletter popup*/
   $ (window).ready (function () {
     setTimeout (function () {
       $ ('#modal-subscribe').modal ("show")

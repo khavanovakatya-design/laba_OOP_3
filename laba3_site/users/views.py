@@ -109,7 +109,6 @@ def buy_now(request, product_id):
         if quantity < 1:
             quantity = 1
 
-        # Сохраняем «прямой» заказ в сессии, корзину не трогаем
         request.session['buy_now'] = {
             'product_id': product.id,
             'quantity': quantity,
@@ -148,7 +147,6 @@ def add_to_cart(request, product_id):
 
 @login_required
 def cart_view(request):
-    # Если пользователь открыл корзину — режим «Купить сейчас» больше не нужен
     request.session.pop('buy_now', None)
 
     cart, created = Cart.objects.get_or_create(user=request.user)
@@ -180,7 +178,6 @@ def checkout(request):
     buy_now = request.session.get('buy_now')
 
     if buy_now:
-        # Режим «Купить сейчас» — только один товар, корзина не участвует
         product = get_object_or_404(Product, id=buy_now['product_id'])
         quantity = buy_now['quantity']
         total_price = product.price * quantity
@@ -191,7 +188,6 @@ def checkout(request):
             'buy_now_product': product,
             'buy_now_quantity': quantity,
             'buy_now_total_price': total_price,
-            # Для шаблона: пустая «корзина», чтобы цикл не падал
             'cart': None,
         }
     else:
@@ -210,7 +206,6 @@ def checkout_success(request):
         buy_now = request.session.get('buy_now')
 
         if buy_now:
-            # Режим «Купить сейчас»
             product = get_object_or_404(Product, id=buy_now['product_id'])
             quantity = buy_now['quantity']
             total_price = product.price * quantity
@@ -234,13 +229,9 @@ def checkout_success(request):
                 price=product.price,
                 quantity=quantity,
             )
-
-            # Очищаем «buy now», корзину не трогаем
             del request.session['buy_now']
 
             return render(request, 'checkout-end.html', {'order': order})
-
-        # Обычный режим — из корзины
         cart = Cart.objects.filter(user=request.user).first()
 
         if cart and cart.items.exists():

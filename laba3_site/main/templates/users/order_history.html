@@ -17,7 +17,6 @@
                             <small class="text-muted">от {{ order.created_at|date:"d E Y, H:i" }}</small>
                         </div>
                         <div>
-                            <!-- Вывод статуса с цветом -->
                             {% if order.status == 'new' %}
                                 <span class="badge bg-primary">Новый</span>
                             {% elif order.status == 'processing' %}

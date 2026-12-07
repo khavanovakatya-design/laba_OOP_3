@@ -1,6 +1,5 @@
 @charset "UTF-8";
 
-/* БАЗА */
 .container-fluid { padding-left: 160px; padding-right: 160px; }
 @media (max-width: 1800px) {
   .container-fluid { padding-left: 5%; padding-right: 5%; }
@@ -38,7 +37,6 @@ button, .offcanvas {
   -ms-box-shadow: none !important; -webkit-box-shadow: none !important; box-shadow: none !important;
 }
 
-/*ТИПОГРАФИКА (используется в шаблонах)*/
 .heading_72, .heading_48, .heading_42, .heading_34,
 .heading_24, .heading_18, .text_16, .text_14, .text_12 {
   margin-bottom: 0; font-weight: 500; font-size: 24px; line-height: 1.2; color: #000;
@@ -61,7 +59,6 @@ button, .offcanvas {
 }
 .section-heading.primary-color { color: var(--primary-color); }
 
-/*КНОПКИ */
 .btn-primary,
 .btn-primary:hover,
 .btn-primary:focus,
@@ -99,15 +96,12 @@ button, .offcanvas {
   background-color: var(--btn-secondary-background-hover-color);
 }
 
-/* ПОЛЯ / ФОРМЫ*/
 .field-input { width: 100%; font-size: 14px; color: #000; }
 input[type="number"] { -webkit-appearance: none !important; -moz-appearance: none !important; appearance: none !important; }
 input[type="number"] { -moz-appearance: textfield !important; }
 
-/* ИКОНКИ*/
 .icon { width: 22px; height: 22px; }
 
-/*СЛАЙДЕР (Slick) */
 .slick-initialized .slick-slide { outline: none; }
 .common-slider .slick-slide { margin: 0 12px; }
 .common-slider .slick-list { margin: 0 -12px; }
@@ -149,7 +143,6 @@ input[type="number"] { -moz-appearance: textfield !important; }
 .slick-dots li button { display: none; }
 .slick-arrow[aria-disabled="true"] { pointer-events: none; opacity: 0.5 !important; }
 
-/*  КАРТОЧКА ТОВАРА */
 .hover-switch { position: relative; display: block; }
 .hover-switch .primary-img, .hover-switch .secondary-img { transition: all 0.7s ease; }
 .secondary-img { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; visibility: hidden; }
@@ -197,7 +190,6 @@ input[type="number"] { -moz-appearance: textfield !important; }
   -ms-transform: translateY(0%); -webkit-transform: translateY(0%); transform: translateY(0%);
 }
 
-/* ШАПКА / ХЕДЕР */
 .logo-main { display: flex; }
 .border-btm-black { border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
 .header-action-item { text-decoration: none; line-height: 1; }
@@ -207,7 +199,6 @@ input[type="number"] { -moz-appearance: textfield !important; }
   background-color: #fff; width: 100%;
 }
 
-/* Поиск */
 .search-wrapper {
   max-height: 0; overflow: hidden; position: absolute; left: 0; width: 100%;
   background: #fff; top: 101%; z-index: 9; opacity: 0;
@@ -237,13 +228,11 @@ input[type="number"] { -moz-appearance: textfield !important; }
   display: flex; justify-content: flex-end; flex: 0 0 50px;
 }
 
-/* Навигация */
 .navbar { padding: 0; }
 .nav-link { color: #000; font-weight: 500; font-size: 15px; }
 .site-navigation .nav-link:focus { color: #000; }
 .main-menu .nav-link { padding: 0; }
 
-/* MINICART (используется в checkout.html) */
 .minicart-loop { padding: 1rem 0; overflow-y: scroll; }
 .minicart-item { padding: 0.5rem 1rem; }
 .mini-img-wrapper { width: 80px; overflow: hidden; }
@@ -269,13 +258,11 @@ input[type="number"] { -moz-appearance: textfield !important; }
 .minicart-footer { padding: 20px; border-top: 1px solid rgba(0, 0, 0, 0.1); }
 .minicart-btn { width: 48%; }
 
-/* ХЛЕБНЫЕ КРОШКИ (базовый .breadcrumb — в vendor.css) */
 .breadcrumb { margin-bottom: 0; margin-top: 30px; }
 .breadcrumb li, .breadcrumb li a {
   font-weight: 400; font-size: 16px; letter-spacing: 0.5px; color: #000000;
 }
 
-/* КОРЗИНА */
 .qty-btn, .qty-input {
   width: 50px; text-align: center; border: none; outline: none; background: transparent;
 }
@@ -310,7 +297,6 @@ input[type="number"] { -moz-appearance: textfield !important; }
   .cart-item-quantity .quantity { margin-left: auto; margin-right: auto; }
 }
 
-/* CHECKOUT */
 .checkout-page-wrapper { margin-top: -10px; }
 .checkout-page-wrapper .section-heading { margin-top: -15px; }
 
@@ -352,17 +338,14 @@ input[type="number"] { -moz-appearance: textfield !important; }
 }
 .checkout-promo-code .btn-apply-code { width: 100%; }
 
-/*СТРАНИЦА ЛОГИНА / РЕГИСТРАЦИИ */
 .login-form {
   width: 100%; max-width: 450px; background: #FEFEFE;
   box-shadow: 0px 0px 8px rgba(12, 18, 38, 0.06); border-radius: 4px; padding: 40px;
 }
 .btn-signin { width: 100%; }
 
-/* WISHLIST */
 .wishlist-page-inner { margin-top: -15px; }
 
-/* КАТАЛОГ / ФИЛЬТРЫ*/
 .collection-tab-content { margin-top: 0; }
 .filter-sort-wrapper { position: relative; }
 .collection-title-wrap { padding: 10px 0; }
@@ -384,7 +367,6 @@ input[type="number"] { -moz-appearance: textfield !important; }
 .sorting-lists li { padding: 7px 0; cursor: pointer; color: #2b2e30; }
 .sorting-header { cursor: pointer; }
 
-/* Заголовки фильтров (используются .faq-heading / .faq-heading-icon) */
 .filter-header { padding-bottom: 10px; cursor: pointer; }
 .faq-heading {
   font-weight: 500; line-height: 1; color: #000000 !important; cursor: pointer; margin-bottom: 0;
@@ -421,13 +403,11 @@ input[type="number"] { -moz-appearance: textfield !important; }
 }
 .filter-price { padding-top: 20px; }
 
-/* Пагинация (базовый .pagination — в vendor.css) */
 .pagination .link {
   font-weight: 500; font-size: 18px; color: #000000; line-height: 1;
   width: 40px; height: 25px; display: flex; align-items: center; justify-content: center;
 }
 
-/* СТРАНИЦА ТОВАРА*/
 .product-availability {
   padding: 4px 12px; background: #00234D; border-radius: 4px;
   font-weight: 400; font-size: 13px; line-height: 17px; letter-spacing: 0.03em;
@@ -480,7 +460,6 @@ input[type="number"] { -moz-appearance: textfield !important; }
 .btn-buyit-now { background: #00234D; }
 .btn-atc:hover { background: var(--secondary-color); }
 
-/* Табы товара */
 .product-tab-nav { margin-left: -44px; }
 .product-tab-link {
   padding: 0; margin-left: 44px; padding-bottom: 12px; transition: all 0.3s;
@@ -501,11 +480,9 @@ input[type="number"] { -moz-appearance: textfield !important; }
 }
 .tab-link:hover, .tab-link:focus, .tab-link.active { opacity: 1; color: var(--secondary-color); }
 
-/* Отзывы (product.html) */
 .review-area { display: block; }
 .review-header { display: flex; }
 
-/* ФУТЕР (используется только #scrollup — футер в base.html inline)*/
 #scrollup {
   position: fixed; display: inline-block; background-color: #000; width: 50px; height: 50px;
   text-align: center; border-radius: 4px; bottom: 30px; right: 30px;
@@ -514,10 +491,8 @@ input[type="number"] { -moz-appearance: textfield !important; }
 }
 #scrollup.show { opacity: 1; visibility: visible; }
 
-/* УТИЛИТЫ*/
 .mt-100 { margin-top: 100px; }
 
-/* АДАПТИВ (только для используемых компонентов)*/
 @media (min-width: 768px) and (max-width: 1280px) {
   .modal-dialog { max-width: 90%; }
 }
@@ -601,7 +576,6 @@ input[type="number"] { -moz-appearance: textfield !important; }
   }
   .filter-sorting { width: 100%; }
 }
-/* СТРАНИЦА: ГЛАВНАЯ (index.html)*/
 
 .hero-section {
     position: relative;
@@ -679,8 +653,6 @@ input[type="number"] { -moz-appearance: textfield !important; }
         transform: translateY(0);
     }
 }
-
-/* Карточки преимуществ (главная) */
 .feature-card {
     position: relative;
     background: #fff;
@@ -733,7 +705,6 @@ input[type="number"] { -moz-appearance: textfield !important; }
     font-size: 1.2rem;
 }
 
-/* Секция «Наши коллекции» */
 .section-title {
     font-family: 'Great Vibes', cursive;
     font-size: 4rem;
@@ -781,7 +752,6 @@ input[type="number"] { -moz-appearance: textfield !important; }
     margin: 0;
 }
 
-/* СТРАНИЦА: О НАС (about-us.html)*/
 
 .about-hero {
     position: relative;
@@ -883,4 +853,23 @@ input[type="number"] { -moz-appearance: textfield !important; }
     color: #fff;
     text-align: center;
     box-shadow: 0 20px 40px rgba(0,31,63,0.3);
+
+    .nav-tabs .nav-link {
+        border: none;
+        border-bottom: 3px solid transparent;
+        border-radius: 0;
+    }
+    .nav-tabs .nav-link.active {
+        border-bottom: 3px solid #1a1a1a;
+        color: #1a1a1a !important;
+        background: transparent;
+    }
+    .form-control {
+        border-radius: 8px;
+        padding: 10px 15px;
+    }
+    .form-control:focus {
+        border-color: #1a1a1a;
+        box-shadow: 0 0 0 0.2rem rgba(26, 26, 26, 0.1);
+    }
 }

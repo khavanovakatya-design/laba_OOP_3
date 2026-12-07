@@ -6,15 +6,13 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
     
-    // 1. ЛОГИКА ДОБАВЛЕНИЯ В КОРЗИНУ (AJAX)
     const addToCartForms = document.querySelectorAll('.ajax-add-to-cart');
 
     addToCartForms.forEach(form => {
         form.addEventListener('submit', function(e) {
-            e.preventDefault(); // Отменяем перезагрузку страницы
+            e.preventDefault(); 
             e.stopImmediatePropagation()
 
-            // Принудительно синхронизируем видимое поле количества со скрытым перед отправкой
             const mainQty = document.getElementById('main-qty-input');
             const hiddenQty = document.getElementById('product-qty-input');
             if (mainQty && hiddenQty) {
@@ -24,21 +22,18 @@ document.addEventListener("DOMContentLoaded", function() {
             const url = this.action;
             const formData = new FormData(this);
 
-            // Отправляем AJAX запрос
             fetch(url, {
                 method: 'POST',
                 body: formData,
                 headers: {
-                    'X-Requested-With': 'XMLHttpRequest' // Сообщаем Django, что это AJAX
+                    'X-Requested-With': 'XMLHttpRequest' 
                 }
             })
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    // Показываем всплывающее уведомление
                     showNotification(data.message);
 
-                    // Обновляем счетчик в шапке
                     const cartBadges = document.querySelectorAll('.cart-badge');
                     cartBadges.forEach(badge => {
                         badge.textContent = data.cart_total_items;
@@ -53,7 +48,6 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 
 
-    // 2. ЛОГИКА КНОПОК + и - НА СТРАНИЦЕ ТОВАРА
     const mainQtyInput = document.getElementById('main-qty-input');
     const hiddenQtyInput = document.getElementById('product-qty-input');
     const btnDecrease = document.getElementById('btn-decrease');
@@ -61,7 +55,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
     if (mainQtyInput && hiddenQtyInput) {
         
-        // Функция синхронизации
         function syncQuantity() {
             hiddenQtyInput.value = mainQtyInput.value;
             const buyNowQty = document.getElementById('buy-now-qty-input');
@@ -70,11 +63,10 @@ document.addEventListener("DOMContentLoaded", function() {
             }
         }
 
-        // Кнопка МИНУС
         if (btnDecrease) {
             btnDecrease.addEventListener('click', function(e) {
                 e.preventDefault();
-                e.stopImmediatePropagation(); // Блокируем встроенный скрипт темы
+                e.stopImmediatePropagation(); 
                 
                 let currentVal = parseInt(mainQtyInput.value) || 1;
                 if (currentVal > 1) {
@@ -84,7 +76,6 @@ document.addEventListener("DOMContentLoaded", function() {
             });
         }
 
-        // Кнопка ПЛЮС
         if (btnIncrease) {
             btnIncrease.addEventListener('click', function(e) {
                 e.preventDefault();
@@ -96,17 +87,15 @@ document.addEventListener("DOMContentLoaded", function() {
             });
         }
 
-        // Ручной ввод числа в поле
+
         mainQtyInput.addEventListener('input', syncQuantity);
 
-        // Инициализация при загрузке
+
         syncQuantity();
     }
 
 
-    // 3. КРАСИВОЕ ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ
     function showNotification(message, isError = false) {
-        // Удаляем старое уведомление, если оно есть (чтобы не дублировались)
         const oldToast = document.getElementById('cart-toast');
         if (oldToast) oldToast.remove();
 
@@ -124,17 +113,14 @@ document.addEventListener("DOMContentLoaded", function() {
         toast.textContent = message;
         document.body.appendChild(toast);
 
-        // Анимация появления
         setTimeout(() => { toast.style.transform = 'translateX(0)'; }, 100);
 
-        // Анимация исчезновения
         setTimeout(() => {
             toast.style.transform = 'translateX(120%)';
             setTimeout(() => toast.remove(), 300);
         }, 3000);
     }
 
-    // 4. ЛОГИКА WISHLIST (AJAX toggle + remove)
     const wishlistToggles = document.querySelectorAll('.js-wishlist-toggle');
 
     wishlistToggles.forEach(btn => {
@@ -176,7 +162,6 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
 
-    // Удаление из вишлиста на странице wishlist.html
     const wishlistRemoveBtns = document.querySelectorAll('.js-wishlist-remove');
 
     wishlistRemoveBtns.forEach(btn => {
@@ -208,7 +193,6 @@ document.addEventListener("DOMContentLoaded", function() {
                     if (header && data.count !== undefined) {
                         header.textContent = `My Wishlist (${data.count})`;
                     }
-                    // обновить бейдж в шапке
                     document.querySelectorAll('.wishlist-badge').forEach(b => b.textContent = data.count);
                 }
             })
@@ -218,7 +202,6 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
 
-    // 5. КНОПКА «НАВЕРХ» (#scrollup)
     const scrollBtn = document.getElementById('scrollup');
 
     if (scrollBtn) {

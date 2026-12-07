@@ -1,13 +1,12 @@
-/* --- Стили для двойного ползунка цен --- */
 #min-price-range, 
 #max-price-range {
     -webkit-appearance: none;
     appearance: none;
     outline: none;
-    pointer-events: none; /* Снимаем клики с фона ползунка */
+    pointer-events: none; 
 }
 
-/* Кругляшки ползунков для Chrome/Safari/Edge */
+
 #min-price-range::-webkit-slider-thumb, 
 #max-price-range::-webkit-slider-thumb {
     -webkit-appearance: none;
@@ -17,12 +16,11 @@
     background-color: #00234D;
     border-radius: 50%;
     cursor: pointer;
-    pointer-events: auto; /* Возвращаем клики самим кругляшкам */
+    pointer-events: auto; 
     border: 2px solid white;
     box-shadow: 0 0 5px rgba(0,0,0,0.3);
 }
 
-/* Кругляшки ползунков для Firefox */
 #min-price-range::-moz-range-thumb, 
 #max-price-range::-moz-range-thumb {
     width: 20px;
@@ -35,7 +33,6 @@
     box-shadow: 0 0 5px rgba(0,0,0,0.3);
 }
 
-/* Обертка ползунка */
 .price-slider-wrapper {
     height: 30px;
     margin-bottom: 20px;

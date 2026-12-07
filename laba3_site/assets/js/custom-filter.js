@@ -12,11 +12,9 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 
 
-    // 2. ЛОГИКА ФИЛЬТРА ЦЕН (ДВОЙНОЙ ПОЛЗУНОК)
     const minRange = document.getElementById('min-price-range');
     const maxRange = document.getElementById('max-price-range');
     
-    // Проверяем, есть ли вообще ползунок на странице
     if (minRange && maxRange) {
         const minInput = document.getElementById('min-price-input');
         const maxInput = document.getElementById('max-price-input');
@@ -56,7 +54,6 @@ document.addEventListener("DOMContentLoaded", function() {
         minRange.addEventListener('input', updateSlider);
         maxRange.addEventListener('input', updateSlider);
 
-        // Отправка формы при отпускании ползунка
         if (filterForm) {
             minRange.addEventListener('change', function() { filterForm.submit(); });
             maxRange.addEventListener('change', function() { filterForm.submit(); });
@@ -69,16 +66,13 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 
-    // 3. АВТОМАТИЧЕСКОЕ ПРИМЕНЕНИЕ ФИЛЬТРА (ЧЕКБОКСЫ)
     const filterForm = document.getElementById('filter-form');
     
     if (filterForm) {
-        // Находим ВСЕ чекбоксы внутри формы фильтра
         const checkboxes = filterForm.querySelectorAll('input[type="checkbox"]');
         
         checkboxes.forEach(checkbox => {
             checkbox.addEventListener('change', function() {
-                // При клике на чекбокс отправляем форму
                 filterForm.submit();
             });
         });
